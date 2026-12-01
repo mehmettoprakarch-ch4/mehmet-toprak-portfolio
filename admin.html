@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mesaj Portalı — Mehmet Toprak</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="ust">
+    <a class="marka" href="index.html">MT<span>.</span></a>
+    <span class="baslik">MESAJ PORTALI</span>
+    <button id="cikis" type="button" hidden>Çıkış</button>
+  </header>
+
+  <main>
+    <!-- Giriş ekranı -->
+    <section id="giris-ekrani" hidden>
+      <h1>Giriş.</h1>
+      <form id="giris-formu" class="kart">
+        <label>E-posta
+          <input id="giris-eposta" type="email" autocomplete="username" required>
+        </label>
+        <label>Şifre
+          <input id="giris-sifre" type="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit">Giriş yap</button>
+        <p id="giris-durum" class="durum" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Mesajlar -->
+    <section id="mesaj-ekrani" hidden>
+      <div class="arac-cubugu">
+        <h1>Mesajlar <sup id="okunmamis-sayisi"></sup></h1>
+        <div class="filtreler">
+          <button type="button" class="filtre secili" data-filtre="hepsi">Hepsi</button>
+          <button type="button" class="filtre" data-filtre="okunmamis">Okunmamış</button>
+          <button type="button" id="yenile">Yenile ↻</button>
+        </div>
+      </div>
+      <p id="liste-durum" class="durum" role="status"></p>
+      <ol id="mesaj-listesi"></ol>
+    </section>
+
+    <p id="ayar-uyari" class="durum" hidden>
+      supabase-ayarlar.js dosyası henüz doldurulmamış. Kurulum için KURULUM.md dosyasına bak.
+    </p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="supabase-ayarlar.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

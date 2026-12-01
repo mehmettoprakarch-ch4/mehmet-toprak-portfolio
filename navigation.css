@@ -14,3 +14,10 @@ body{padding-left:0}
 @media(max-width:600px){.header.topbar{height:68px;padding:0 5vw;grid-template-columns:auto 1fr auto;gap:12px}.topbar .brand{font-size:21px}.topbar .header-note{font-size:6px;padding-left:10px}.topbar nav{gap:14px;font-size:10px}.topbar nav>a[href*=profil]{display:none}.menu-open{gap:4px}.menu-open b{width:20px;height:20px;margin-left:0}.nav-contact{white-space:nowrap}.site-menu{padding:22px 6vw 28px}.site-menu-inner{gap:28px}.site-menu-intro{align-items:start;flex-direction:column;gap:14px}.site-menu-intro h2{font-size:clamp(46px,13vw,70px)}.site-menu-list{grid-template-columns:1fr;column-gap:0}.menu-item{min-height:56px;grid-template-columns:32px minmax(0,1fr) minmax(76px,auto) 16px;gap:9px}.menu-item strong{font-size:19px}.menu-item small{font-size:7px}.site-menu-bottom{font-size:8px}.site-menu-bottom span:nth-child(2){display:none}.standalone-page{padding:48px 5vw 70px}.standalone-page>h1{font-size:50px;margin:40px 0}.biography{display:flex;flex-direction:column;gap:35px}.bio-copy p{font-size:14px}.bio-copy .bio-lead{font-size:23px}.biography figure{max-width:170px}.contact-list{margin-top:55px}.contact-row{grid-template-columns:1fr;gap:14px;padding:25px 0}.contact-row>span:first-child{font-size:11px}}
 @keyframes menu-arrive{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
 @media(prefers-reduced-motion:reduce){.menu-item,.menu-open b,.site-menu[open]{animation:none!important;transition:none!important}}
+
+/* Mesaj formu */
+.mesaj-formu{display:grid;gap:10px}
+.mesaj-girdi{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid var(--line);background:transparent;color:inherit;border-radius:0}
+.mesaj-girdi:focus{outline:2px solid #fa3600;outline-offset:1px}
+.mesaj-formu button{justify-self:start;font:12px var(--mono);padding:10px 18px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.mesaj-formu button:disabled{opacity:.5;cursor:wait}
