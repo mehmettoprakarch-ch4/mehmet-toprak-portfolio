@@ -5,6 +5,6 @@
 //              güvenliği kurulum.sql içindeki kurallar sağlar)
 // DİKKAT: "service_role" / "secret" anahtarını ASLA buraya yazma.
 window.supabaseAyarlari = {
-  url: "",
-  anonKey: ""
+  url: "https://fjbxvxsosbzphkpgybvy.supabase.co",
+  anonKey: "sb_publishable_qO8V5pBDysXVaPa36MSY7w_eSLdls6A"
 };

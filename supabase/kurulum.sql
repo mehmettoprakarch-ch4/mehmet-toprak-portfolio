@@ -14,6 +14,11 @@ create table if not exists public.mesajlar (
   okundu     boolean not null default false
 );
 
+-- Sitenin bu tabloya web üzerinden (Data API) ulaşabilmesi için izinler.
+-- Kim hangi satırı görebilir, aşağıdaki RLS kuralları ayrıca sınırlar.
+grant insert on public.mesajlar to anon;
+grant select, insert, update, delete on public.mesajlar to authenticated;
+
 -- 2) Güvenlik: tabloya varsayılan olarak kimse erişemesin,
 --    sonra aşağıdaki kurallarla tek tek izin verelim.
 alter table public.mesajlar enable row level security;
