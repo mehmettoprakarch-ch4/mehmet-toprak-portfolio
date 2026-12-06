@@ -26,159 +26,56 @@ document.querySelectorAll('[data-contact]').forEach(row => {
   row.querySelector('.contact-value').replaceWith(link);
 });
 
-// Düğmeyi boyar: açıkken siyah zemin + beyaz yazı, kapalıyken eski hali
-function markButton(button, isOn) {
-  if (isOn) {
-    button.style.background = 'black';
-    button.style.color = 'white';
-  } else {
-    button.style.background = '';
-    button.style.color = '';
+// ---- Mesaj formu ----
+// "Mesaj gönder" düğmesi formu açıp kapatır; form gönderilince mesaj Supabase'e kaydedilir.
+const mesajAc = document.querySelector('.mesaj-ac');
+const mesajFormu = document.getElementById('mesaj-formu');
+const mesajDurum = mesajFormu.querySelector('.mesaj-durum');
+const mesajGonder = mesajFormu.querySelector('.mesaj-gonder');
+
+mesajAc.addEventListener('click', () => {
+  const acik = mesajAc.getAttribute('aria-expanded') === 'true';
+  mesajAc.setAttribute('aria-expanded', String(!acik));
+  mesajFormu.hidden = acik;
+  if (!acik) mesajFormu.elements.mesaj.focus();
+});
+
+mesajFormu.addEventListener('submit', async (olay) => {
+  olay.preventDefault();
+  const alanlar = mesajFormu.elements;
+  const mesaj = alanlar.mesaj.value.trim();
+  const eposta = alanlar.eposta.value.trim();
+
+  if (mesaj === '') {
+    durumYaz('Önce bir şey yaz.', 'hata');
+    alanlar.mesaj.focus();
+    return;
   }
-}
-
-function changeImageSource(button) {
-  let myImage = document.getElementById('myImage');
-
-  if (myImage.src.includes('kafe-cover')) {
-    myImage.src = 'assets/baumit-cover.webp';   // geri eski görsel
-    markButton(button, false);
-  } else {
-    myImage.src = 'assets/kafe-cover.webp';     // yeni görsel
-    markButton(button, true);
+  if (eposta !== '' && !alanlar.eposta.checkValidity()) {
+    durumYaz('E-posta adresi geçerli görünmüyor.', 'hata');
+    alanlar.eposta.focus();
+    return;
   }
-}
+  if (alanlar.web.value !== '') return;   // spam tuzağı: insanlar bu alanı görmez
 
-function addItalic(button) {
-  let baslik = document.getElementById('baslik');
+  mesajGonder.disabled = true;
+  durumYaz('Gönderiliyor...');
 
-  if (baslik.style.fontStyle === 'italic') {
-    baslik.style.fontStyle = 'normal';   // italikse düz yap
-    markButton(button, false);
-  } else {
-    baslik.style.fontStyle = 'italic';   // değilse italik yap
-    markButton(button, true);
+  try {
+    await mesajiKaydet(alanlar.ad.value.trim(), eposta, mesaj);
+    mesajFormu.reset();
+    durumYaz('Teşekkürler, mesajın ulaştı.', 'tamam');
+  } catch (hata) {
+    console.error(hata);
+    durumYaz('Mesaj gönderilemedi, lütfen daha sonra tekrar dene.', 'hata');
+  } finally {
+    mesajGonder.disabled = false;
   }
-}
+});
 
-function showParent(button) {
-  let childElement = document.getElementById('child');
-  let parentElement = childElement.parentElement;
-
-  if (childElement.style.background === 'yellow') {
-    childElement.style.background = '';   // boş = eski haline dön
-    parentElement.style.outline = '';
-    markButton(button, false);
-  } else {
-    childElement.style.background = 'yellow';     // çocuk: sarı
-    parentElement.style.outline = '3px solid red'; // ebeveyn: kırmızı çerçeve
-    markButton(button, true);
-  }
-}
-
-function addChild(button) {
-  let parentElement = document.getElementById('parent');
-  let yeniCocuk = document.getElementById('yeni-cocuk');
-
-  if (yeniCocuk) {
-    yeniCocuk.remove();            // zaten varsa sil
-    markButton(button, false);
-  } else {
-    // 1. Kutu: mesaj alanının hepsini içine koyacağımız div
-    let newChild = document.createElement('div');
-    newChild.id = 'yeni-cocuk';
-    newChild.className = 'contact-row';
-
-    // 2. Başlık
-    let etiket = document.createElement('span');
-    etiket.textContent = '05 / Mesaj';
-
-    // 3. Ad ve e-posta alanları (isteğe bağlı, cevap verebilmen için)
-    let adAlani = document.createElement('input');
-    adAlani.type = 'text';
-    adAlani.placeholder = 'Adın (isteğe bağlı)';
-    adAlani.maxLength = 100;
-    adAlani.className = 'mesaj-girdi';
-
-    let epostaAlani = document.createElement('input');
-    epostaAlani.type = 'email';
-    epostaAlani.placeholder = 'E-postan (cevap için, isteğe bağlı)';
-    epostaAlani.maxLength = 200;
-    epostaAlani.className = 'mesaj-girdi';
-
-    // 4. Yazı yazılabilen alan
-    let mesajAlani = document.createElement('textarea');
-    mesajAlani.placeholder = 'Mesajını buraya yaz...';
-    mesajAlani.rows = 4;
-    mesajAlani.maxLength = 5000;
-    mesajAlani.className = 'mesaj-girdi';
-
-    // Spam tuzağı: insanlar görmez, botlar doldurur. Doluysa mesajı göndermeyiz.
-    let tuzak = document.createElement('input');
-    tuzak.type = 'text';
-    tuzak.tabIndex = -1;
-    tuzak.autocomplete = 'off';
-    tuzak.setAttribute('aria-hidden', 'true');
-    tuzak.style.display = 'none';
-
-    // 5. Gönder düğmesi
-    let gonder = document.createElement('button');
-    gonder.type = 'button';
-    gonder.textContent = 'Gönder';
-
-    // 6. Sonucun (gönderildi / hata) yazılacağı yer
-    let sonuc = document.createElement('p');
-    sonuc.setAttribute('role', 'status');
-
-    gonder.onclick = async function () {
-      let mesaj = mesajAlani.value.trim();
-      let eposta = epostaAlani.value.trim();
-
-      if (mesaj === '') {
-        sonuc.textContent = 'Önce bir şey yaz.';
-        return;
-      }
-      if (eposta !== '' && !epostaAlani.checkValidity()) {
-        sonuc.textContent = 'E-posta adresi geçerli görünmüyor.';
-        return;
-      }
-      if (tuzak.value !== '') return;   // bot
-
-      gonder.disabled = true;
-      sonuc.textContent = 'Gönderiliyor...';
-
-      try {
-        await mesajiKaydet(adAlani.value.trim(), eposta, mesaj);
-        sonuc.textContent = 'Teşekkürler, mesajın ulaştı.';
-        adAlani.value = '';
-        epostaAlani.value = '';
-        mesajAlani.value = '';
-      } catch (hata) {
-        sonuc.textContent = 'Mesaj gönderilemedi, lütfen daha sonra tekrar dene.';
-        console.error(hata);
-      } finally {
-        gonder.disabled = false;
-      }
-    };
-
-    // 7. Alanları, düğmeyi ve sonucu bir araya topla (satırın sağ sütunu)
-    let alan = document.createElement('div');
-    alan.className = 'mesaj-formu';
-    alan.appendChild(adAlani);
-    alan.appendChild(epostaAlani);
-    alan.appendChild(mesajAlani);
-    alan.appendChild(tuzak);
-    alan.appendChild(gonder);
-    alan.appendChild(sonuc);
-
-    // 8. Başlığı ve alanı kutuya, kutuyu da ebeveynin içine ekle
-    newChild.appendChild(etiket);
-    newChild.appendChild(alan);
-    parentElement.appendChild(newChild);
-
-    mesajAlani.focus();   // imleç direkt yazı alanına gelsin
-    markButton(button, true);
-  }
+function durumYaz(metin, tur = '') {
+  mesajDurum.textContent = metin;
+  mesajDurum.dataset.tur = tur;
 }
 
 // Mesajı Supabase'deki "mesajlar" tablosuna yazar.

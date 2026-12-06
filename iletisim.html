@@ -9,17 +9,27 @@
   <span class="header-edition">PORTFOLYO / 2026</span>
 </header><main id="main" class="standalone-page contact-page">
 <a class="back" href="index.html">← Ana sayfa</a>
-<p class="eyebrow">MEHMET TOPRAK / İLETİŞİM</p><h1 id="baslik">İletişim.</h1>
+<p class="eyebrow">MEHMET TOPRAK / İLETİŞİM</p><h1>İletişim.</h1>
 <!-- Hesap ve telefon bilgileri: iletisim-bilgileri.js dosyasından düzenlenir. -->
-<div class="contact-list" id="parent">
-<div class="contact-row" id="child" data-contact="instagram"><span>01 / Instagram</span><span class="contact-value">Henüz eklenmedi</span></div>
+<div class="contact-list">
+<div class="contact-row" data-contact="instagram"><span>01 / Instagram</span><span class="contact-value">Henüz eklenmedi</span></div>
 <div class="contact-row" data-contact="linkedin"><span>02 / LinkedIn</span><span class="contact-value">Henüz eklenmedi</span></div>
 <div class="contact-row" data-contact="telefon"><span>03 / Telefon</span><span class="contact-value">Henüz eklenmedi</span></div>
 <div class="contact-row" data-contact="email"><span>04 / E-posta</span><span class="contact-value">Henüz eklenmedi</span></div>
+<div class="contact-row mesaj-row"><span>05 / Mesaj</span><div>
+<button class="mesaj-ac" type="button" aria-expanded="false" aria-controls="mesaj-formu">Mesaj gönder <b aria-hidden="true">+</b></button>
+<form id="mesaj-formu" class="mesaj-formu" hidden novalidate>
+  <div class="mesaj-ikili">
+    <label><span>Adın <small>isteğe bağlı</small></span><input name="ad" type="text" maxlength="100" autocomplete="name"></label>
+    <label><span>E-posta <small>cevap için, isteğe bağlı</small></span><input name="eposta" type="email" maxlength="200" autocomplete="email"></label>
+  </div>
+  <label><span>Mesaj</span><textarea name="mesaj" rows="5" maxlength="5000" required></textarea></label>
+  <input class="mesaj-tuzak" name="web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="mesaj-alt">
+    <button class="mesaj-gonder" type="submit">Gönder <span aria-hidden="true">→</span></button>
+    <p class="mesaj-durum" role="status"></p>
+  </div>
+</form>
+</div></div>
 </div>
-<img id="myImage" src="assets/baumit-cover.webp" alt="Pratik görseli" width="400">
-<button type="button" onclick="changeImageSource(this)">Görseli değiştir</button>
-<button type="button" onclick="addItalic(this)">Başlığı italik yap</button>
-<button type="button" onclick="showParent(this)">Ebeveyni göster</button>
-<button type="button" onclick="addChild(this)">Mesaj gönder</button>
 </main><footer><a class="footer-name" href="index.html">Mehmet Toprak<span>© 2026</span></a><span>Mimari tasarım · uygulama · süreç</span><a href="#top">Yukarı ↑</a></footer><script src="iletisim-bilgileri.js"></script><script src="supabase-ayarlar.js"></script><script src="iletisim.js"></script></body></html>
