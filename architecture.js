@@ -182,23 +182,11 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
   document.querySelectorAll('[data-reveal],.manifest,.process-band,.project-page .story-row,.project-page .drawing-section').forEach(element => element.classList.add('is-revealed'));
 }
 
-const heroArt = document.querySelector('.hero-art');
-if (heroArt && !reducedMotion && matchMedia('(pointer:fine) and (hover:hover)').matches) {
-  heroArt.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse' || event.pointerType === 'pen') { heroArt.style.setProperty('--reveal-radius','116px'); heroArt.style.setProperty('--plan-radius','205px'); } });
-  heroArt.addEventListener('pointermove', event => { if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return; const box = heroArt.getBoundingClientRect(); heroArt.style.setProperty('--pointer-x', `${event.clientX - box.left}px`); heroArt.style.setProperty('--pointer-y', `${event.clientY - box.top}px`); });
-  heroArt.addEventListener('pointerleave', () => { heroArt.style.setProperty('--reveal-radius','0px'); heroArt.style.setProperty('--plan-radius','0px'); });
-}
-
-const heroStage = document.querySelector('.hero-stage');
 const parallaxImages = reducedMotion ? [] : [...document.querySelectorAll('.work-image>img:not(.work-blueprint),.project-cover img,.story-row img,.drawing-grid img')];
 let scrollPending = false;
 function paintScrollScene() {
   scrollPending = false;
   if (reducedMotion) return;
-  if (heroStage) {
-    const progress = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * .9)));
-    heroStage.style.transform = `translate3d(0,${-progress * 26}px,0) scale(${1 - progress * .025})`;
-  }
   for (const image of parallaxImages) {
     const frame = image.closest('.work-image,.zoom-image') || image;
     const bounds = frame.getBoundingClientRect();
@@ -297,7 +285,7 @@ if (finePointer) {
     guides.style.setProperty('--guide-y', `${event.clientY}px`);
     guides.classList.add('is-visible');
     if (draft?.id === event.pointerId) paintDraft(clamp(event.clientX,innerWidth),clamp(event.clientY,innerHeight));
-    const measuringFrame = event.target.closest?.('.hero-art,.work-image,.zoom-image,.story-row figure,.drawing-grid figure,#lightbox > img');
+    const measuringFrame = event.target.closest?.('.work-image,.zoom-image,.story-row figure,.drawing-grid figure,#lightbox > img');
     if (measuringFrame) {
       const rect = measuringFrame.getBoundingClientRect();
       const x = Math.min(100,Math.max(0,Math.round((event.clientX - rect.left) / rect.width * 100)));
