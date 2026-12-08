@@ -23,6 +23,7 @@ body{padding-left:0}
 .mesaj-ac[aria-expanded=true] b{transform:rotate(45deg)}
 .mesaj-ac:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
 .mesaj-formu{display:grid;gap:30px;margin-top:38px}
+.mesaj-formu[hidden]{display:none}
 .mesaj-formu:not([hidden]){animation:mesaj-acilis .45s cubic-bezier(.2,.75,.2,1) both}
 .mesaj-ikili{display:grid;grid-template-columns:1fr 1fr;gap:30px}
 .mesaj-formu label{display:grid;gap:10px;font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
