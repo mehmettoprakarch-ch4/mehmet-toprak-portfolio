@@ -1,3 +1,5 @@
+// Temanın vurgu rengini (--accent) 'r,g,b' olarak verir; çizim izleri temaya uysun diye.
+const arcVurgu = (() => { const h = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim().replace('#', ''); const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h.slice(0, 6), 16); return isNaN(n) ? '250,54,0' : ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255); })();
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.body.classList.add('has-js');
 let cursorTrailCanvas = null;
@@ -284,7 +286,7 @@ if (finePointer) {
   function drawTrail(now) {
     frame = 0; ctx.clearRect(0,0,innerWidth,innerHeight); cursor.style.left = `${pointer.x}px`; cursor.style.top = `${pointer.y}px`;
     points = points.filter(point => now - point.time < 560);
-    for (let i = 1; i < points.length; i++) { const a = points[i-1], b = points[i]; const age = (now - b.time) / 560; const alpha = Math.max(0,1-age); ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.lineWidth = 1.4 + alpha * .6; ctx.lineCap = 'round'; ctx.strokeStyle = `rgba(250,54,0,${alpha * .78})`; ctx.stroke(); }
+    for (let i = 1; i < points.length; i++) { const a = points[i-1], b = points[i]; const age = (now - b.time) / 560; const alpha = Math.max(0,1-age); ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.lineWidth = 1.4 + alpha * .6; ctx.lineCap = 'round'; ctx.strokeStyle = `rgba(${arcVurgu},${alpha * .78})`; ctx.stroke(); }
     if (points.length > 1) frame = requestAnimationFrame(drawTrail);
   }
   function wakeTrail(event) { pointer.x = event.clientX; pointer.y = event.clientY; points.push({x:pointer.x,y:pointer.y,time:performance.now()}); if (points.length > 32) points.shift(); if (!frame) frame = requestAnimationFrame(drawTrail); }

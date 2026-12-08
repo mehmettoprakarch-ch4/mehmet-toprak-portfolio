@@ -1,0 +1,31 @@
+/* Renk temaları
+   Her ziyarette bunlardan biri rastgele seçilir (seçim her sayfanın <head>
+   kısmındaki küçük script'te). Sitenin tüm renkleri bu beş değişkenden gelir:
+   --paper  zemin            --ink    yazı ve koyu yüzeyler
+   --muted  ikincil yazı     --line   ince çizgiler
+   --accent vurgu rengi     --accent-koyu  koyu (--ink) yüzeylerde okunan vurgu
+   Yeni tema eklemek için: burada bir blok yaz, script'teki listeye adını ekle. */
+
+:root[data-theme="kot"]{--paper:#f3f3ec;--ink:#282828;--muted:#73736b;--line:#28282835;--accent:#fa3600;--accent-koyu:#fa3600}
+
+/* Ozalit: mimari çizim mavisi, sarı vurgu */
+:root[data-theme="ozalit"]{--paper:#1e3553;--ink:#e9eef5;--muted:#a3b3c8;--line:#e9eef533;--accent:#f2b632;--accent-koyu:#946500}
+
+/* Traverten: sıcak taş, zeytin vurgu */
+:root[data-theme="traverten"]{--paper:#ebe3d3;--ink:#352d24;--muted:#6f6458;--line:#352d2433;--accent:#66652a;--accent-koyu:#c4c27a}
+
+/* Grafit: kurşun kalem grisi, kırmızı vurgu */
+:root[data-theme="grafit"]{--paper:#fafaf6;--ink:#121212;--muted:#666661;--line:#12121230;--accent:#d40c0c;--accent-koyu:#ff5a5a}
+
+/* Mermer: beyaz mermer, bordo vurgu */
+:root[data-theme="mermer"]{--paper:#f4f1ed;--ink:#2a1d22;--muted:#72656a;--line:#2a1d2230;--accent:#7d1d37;--accent-koyu:#e98aa3}
+
+/* Ardıç: koyu orman yeşili, altın vurgu */
+:root[data-theme="ardic"]{--paper:#1a231f;--ink:#e5e8e1;--muted:#9da69f;--line:#e5e8e130;--accent:#d4a72c;--accent-koyu:#7a5d08}
+
+/* Hardal: eskiz kâğıdı, hardal vurgu */
+:root[data-theme="hardal"]{--paper:#f3ecdb;--ink:#25211a;--muted:#6e6758;--line:#25211a33;--accent:#946800;--accent-koyu:#f0c24a}
+
+/* Koyu (--ink zeminli) yüzeylerde vurgu, o zemin üzerinde okunacak tonuna geçer. */
+:root{--accent-koyu:#fa3600}
+.next-project,.process-band,.drawing-section,dialog#lightbox,.site-menu,.mesaj-gonder{--accent:var(--accent-koyu)}

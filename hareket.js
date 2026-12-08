@@ -1,3 +1,5 @@
+// Temanın vurgu rengini (--accent) 'r,g,b' olarak verir; çizim izleri temaya uysun diye.
+const hrkVurgu = (() => { const h = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim().replace('#', ''); const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h.slice(0, 6), 16); return isNaN(n) ? '250,54,0' : ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255); })();
 // Hareket katmanı: topoğrafik açılış ekranı, eş yükselti eğrileri, kelime kelime koyulaşan metin,
 // kayan şerit ve bulanıktan nete gelen görseller. Hepsi hafif: canvas ya da fizik motoru yok.
 (() => {
@@ -250,7 +252,7 @@
       for (let i = 1; i < points.length; i++) {
         const a = points[i - 1], b = points[i], alpha = Math.max(0, 1 - (now - b.t) / 650);
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-        ctx.lineWidth = 1.6 + alpha; ctx.strokeStyle = `rgba(250,54,0,${(alpha * 0.8).toFixed(3)})`; ctx.stroke();
+        ctx.lineWidth = 1.6 + alpha; ctx.strokeStyle = `rgba(${hrkVurgu},${(alpha * 0.8).toFixed(3)})`; ctx.stroke();
       }
       if (finger) {
         tools.style.setProperty('--x', `${finger.x}px`);
